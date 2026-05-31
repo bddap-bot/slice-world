@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SLICE WORLD — Artisanal Pizza for the Discerning Hominid</title>
+<meta name="description" content="A pizza so authentic it remembers your childhood. Hand-tossed by people who refuse to make eye contact." />
+<style>
+  :root{
+    --crust:#e3a857; --sauce:#c0392b; --cheese:#f4d35e; --basil:#2e7d32; --ink:#1a1410;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Georgia",serif;color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, #fff7e6 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, #ffe9c7 0%, transparent 45%),
+      #fdf3e0;
+    line-height:1.55;overflow-x:hidden;
+  }
+  header{
+    text-align:center;padding:3.5rem 1rem 1rem;position:relative;
+  }
+  h1{
+    font-size:clamp(2.4rem,7vw,5rem);letter-spacing:.04em;
+    color:var(--sauce);text-shadow:2px 2px 0 var(--cheese), 4px 4px 0 var(--crust);
+    transform:rotate(-2deg);
+  }
+  .tagline{font-style:italic;font-size:1.2rem;margin-top:.6rem;color:#6b4f2a}
+  #pizza-canvas{
+    width:100%;max-width:560px;height:420px;margin:0 auto;display:block;cursor:grab;
+  }
+  #pizza-canvas:active{cursor:grabbing}
+  .canvas-note{text-align:center;font-size:.8rem;color:#9a7b4a;margin-top:-1rem;font-style:italic}
+  section{max-width:820px;margin:0 auto;padding:2rem 1.2rem}
+  h2{
+    font-size:2rem;color:var(--basil);border-bottom:3px dashed var(--crust);
+    padding-bottom:.3rem;margin-bottom:1rem;transform:rotate(-.6deg);
+  }
+  .manifesto{
+    background:#fff;border:2px solid var(--crust);border-radius:14px;
+    padding:1.6rem;box-shadow:6px 6px 0 rgba(192,57,43,.25);font-size:1.15rem;
+  }
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.4rem}
+  .pie{
+    background:#fff;border-radius:12px;padding:1.2rem;border:1px solid #e8d4ae;
+    box-shadow:3px 3px 0 rgba(0,0,0,.06);transition:transform .15s ease;
+  }
+  .pie:hover{transform:translateY(-4px) rotate(.7deg)}
+  .pie h3{color:var(--sauce);font-size:1.35rem;margin-bottom:.3rem}
+  .pie .price{float:right;font-weight:bold;color:var(--basil)}
+  .pie p{font-size:.96rem;color:#5b4a32}
+  .posts article{
+    background:#fffaf0;border-left:6px solid var(--sauce);
+    padding:1.1rem 1.3rem;margin-bottom:1.3rem;border-radius:0 10px 10px 0;
+  }
+  .posts h3{font-size:1.4rem;color:var(--ink)}
+  .posts .meta{font-size:.8rem;color:#a08a63;font-style:italic;margin-bottom:.5rem}
+  blockquote{
+    font-size:1.5rem;text-align:center;font-style:italic;color:var(--sauce);
+    margin:2.5rem auto;max-width:680px;line-height:1.4;
+  }
+  blockquote::before{content:"“"}blockquote::after{content:"”"}
+  footer{
+    text-align:center;padding:2.5rem 1rem 3rem;background:var(--ink);color:var(--cheese);
+    margin-top:3rem;
+  }
+  footer a{color:var(--crust)}
+  .stamp{
+    display:inline-block;border:3px solid var(--sauce);color:var(--sauce);
+    padding:.3rem .8rem;border-radius:8px;transform:rotate(-6deg);
+    font-weight:bold;letter-spacing:.1em;margin-top:1rem;
+  }
+  .wobble{display:inline-block;animation:wob 3s ease-in-out infinite}
+  @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SLICE&nbsp;WORLD</h1>
+  <p class="tagline">Artisanal pizza for the discerning hominid <span class="wobble">🍕</span></p>
+</header>
+
+<canvas id="pizza-canvas"></canvas>
+<p class="canvas-note">drag the slice. it likes that. (probably)</p>
+
+<section>
+  <h2>The Manifesto</h2>
+  <div class="manifesto">
+    <p>We do not "make" pizza. We <em>negotiate</em> with it. Each pie is fermented for
+    nine days, eleven nights, and one deeply uncomfortable Tuesday afternoon. Our dough
+    is descended from a single mother starter named <strong>Gerald</strong>, who has
+    outlived three landlords and one zoning dispute. When you eat at Slice World, you are
+    not a customer. You are a witness.</p>
+  </div>
+</section>
+
+<blockquote>The crust remembers what the mouth forgets.</blockquote>
+
+<section>
+  <h2>The Menu (such as it is)</h2>
+  <div class="menu-grid">
+    <div class="pie"><h3>The Ontological <span class="price">$19</span></h3>
+      <p>A margherita that may or may not exist until observed. Comes with basil and mild existential dread. Cannot be refrigerated; it refuses.</p></div>
+    <div class="pie"><h3>Meat Sweats Supreme <span class="price">$24</span></h3>
+      <p>Seven meats. None of them agreed to this. Topped with a single olive that has seen things. Served warm, like a confession.</p></div>
+    <div class="pie"><h3>The Quiet Hawaiian <span class="price">$21</span></h3>
+      <p>Pineapple, ham, and a long pause. We don't argue about this one. The pineapple has tenure.</p></div>
+    <div class="pie"><h3>Vegan Cloudburst <span class="price">$22</span></h3>
+      <p>Cashew "cheese" that practices mindfulness. Crust foraged at dawn by an intern named Beck. Carbon-neutral, emotionally complicated.</p></div>
+    <div class="pie"><h3>The Forbidden Calzone <span class="price">$27</span></h3>
+      <p>It is folded. It is sealed. It is none of your business what's inside. (It's pizza. It's pizza inside.)</p></div>
+    <div class="pie"><h3>Plain Cheese, Genuinely <span class="price">$16</span></h3>
+      <p>No gimmick. No lore. Just cheese and the crushing weight of normalcy. Our bravest pie.</p></div>
+  </div>
+</section>
+
+<blockquote>You miss 100% of the slices you do not take. — a man we hired and then lost.</blockquote>
+
+<section class="posts">
+  <h2>From the Slice World Blog</h2>
+
+  <article>
+    <h3>We Fired the Oven. It Was Underperforming Emotionally.</h3>
+    <div class="meta">posted by Management · 4 minutes from now</div>
+    <p>After a difficult review cycle, we have let go of Oven #2. It was hot, yes, but it
+    lacked vision. It never asked where we saw the restaurant in five years. Oven #1 remains,
+    and frankly carries the whole operation. We wish #2 well in its future as a regular,
+    non-magical oven somewhere less demanding.</p>
+  </article>
+
+  <article>
+    <h3>Local Crust Achieves Sentience, Requests Dental Plan</h3>
+    <div class="meta">posted by The Night Shift · last Thursday, allegedly</div>
+    <p>At approximately 2:14am, a sourdough boule rolled itself off the proofing rack and
+    politely asked about our benefits package. We told it we'd "circle back." It is now
+    unionizing the focaccia. We are not legally permitted to comment further, but the
+    breadbasket has demands and they are reasonable.</p>
+  </article>
+
+  <article>
+    <h3>Why We Stopped Cutting Pizza Into Slices (An Apology)</h3>
+    <div class="meta">posted by Gerald (starter, spiritually) · undated</div>
+    <p>For one chaotic week we served every pizza whole and uncut, "to honor the circle."
+    Customers were issued safety scissors and a pamphlet. This was, in retrospect, a mistake.
+    Three pizzas escaped. We have resumed cutting. The circle understands.</p>
+  </article>
+
+  <article>
+    <h3>Pineapple Belongs On Pizza: A 4,000-Word Essay We Will Not Be Publishing</h3>
+    <div class="meta">posted by Conflict Resolution · pending mediation</div>
+    <p>The essay is finished. It is good. It is also the reason two of our chefs no longer
+    speak. In the interest of kitchen peace we have sealed it in a calzone and buried it
+    behind the walk-in. Ask your server about "the document." They will change the subject.</p>
+  </article>
+
+  <article>
+    <h3>Update: The Olive Is Fine</h3>
+    <div class="meta">posted by Management · 11 hours ago</div>
+    <p>Many of you have written in concerned about the single olive on the Meat Sweats
+    Supreme. The olive is fine. The olive is doing great. Please stop emailing the olive.
+    It cannot read, and your kindness is somehow making things worse.</p>
+  </article>
+</section>
+
+<blockquote>Some say the pizza chooses you. Legal advises we say nothing.</blockquote>
+
+<footer>
+  <p><strong>SLICE WORLD</strong> — Open whenever Gerald feels ready.</p>
+  <p>No phone. No address. If you are meant to find us, you already smell the garlic.</p>
+  <div class="stamp">EST. allegedly</div>
+  <p style="margin-top:1.4rem;font-size:.8rem;opacity:.7">A demo site. None of this is real. The olive is fine though.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('pizza-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  function size(){ const w=canvas.clientWidth, h=canvas.clientHeight; renderer.setSize(w,h,false); return w/h; }
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, size(), 0.1, 100);
+  camera.position.set(0, 3.2, 4.2);
+  camera.lookAt(0,0,0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const key = new THREE.DirectionalLight(0xfff2d0, 1.1); key.position.set(3,6,4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff8a50, 0.5); rim.position.set(-4,2,-3); scene.add(rim);
+
+  const slice = new THREE.Group();
+
+  // wedge = cylinder sector, 60 degrees
+  const ang = Math.PI/3, R = 2, thick = 0.34;
+  const cheeseGeo = new THREE.CylinderGeometry(R, R, thick, 48, 1, false, 0, ang);
+  const cheeseMat = new THREE.MeshStandardMaterial({color:0xf4d35e, roughness:0.6, metalness:0.05});
+  const cheese = new THREE.Mesh(cheeseGeo, cheeseMat);
+  slice.add(cheese);
+
+  // sauce layer (thin, on top, slightly inset)
+  const sauceGeo = new THREE.CylinderGeometry(R*0.97, R*0.97, 0.04, 48, 1, false, 0, ang);
+  const sauceMat = new THREE.MeshStandardMaterial({color:0xc0392b, roughness:0.7});
+  const sauce = new THREE.Mesh(sauceGeo, sauceMat); sauce.position.y = thick/2 + 0.01;
+  slice.add(sauce);
+
+  // crust = fat torus arc at the outer rim
+  const crustGeo = new THREE.TorusGeometry(R, 0.26, 14, 40, ang);
+  const crustMat = new THREE.MeshStandardMaterial({color:0xe3a857, roughness:0.85});
+  const crust = new THREE.Mesh(crustGeo, crustMat);
+  crust.rotation.x = Math.PI/2;     // lay flat
+  crust.position.y = 0;
+  slice.add(crust);
+
+  // pepperoni
+  const pepGeo = new THREE.CylinderGeometry(0.22,0.22,0.06,20);
+  const pepMat = new THREE.MeshStandardMaterial({color:0xa12d24, roughness:0.5});
+  const pepSpots = [[0.9,0.35],[1.25,0.7],[0.65,0.75],[1.45,0.3],[1.05,0.95]];
+  pepSpots.forEach(([r,t])=>{
+    const a = t*ang, m=new THREE.Mesh(pepGeo,pepMat);
+    m.position.set(Math.cos(a)*r, thick/2+0.05, -Math.sin(a)*r);
+    slice.add(m);
+  });
+
+  // basil blobs
+  const basGeo = new THREE.SphereGeometry(0.14, 10, 10);
+  const basMat = new THREE.MeshStandardMaterial({color:0x2e7d32, roughness:0.6});
+  [[1.5,0.6],[0.8,0.5],[1.15,0.2]].forEach(([r,t])=>{
+    const a=t*ang, m=new THREE.Mesh(basGeo,basMat);
+    m.scale.set(1,0.5,1.3);
+    m.position.set(Math.cos(a)*r, thick/2+0.07, -Math.sin(a)*r);
+    slice.add(m);
+  });
+
+  // center the wedge so it spins around its own pointy tip nicely
+  slice.rotation.x = -0.25;
+  // offset so the 60deg sector is visually centered
+  const pivot = new THREE.Group();
+  slice.position.y = 0;
+  // rotate group so sector straddles the forward axis
+  slice.rotation.y = -ang/2;
+  pivot.add(slice);
+  scene.add(pivot);
+
+  // interaction: drag to spin, otherwise auto-rotate
+  let autoSpin = true, dragging=false, lastX=0, vel=0.006;
+  canvas.addEventListener('pointerdown', e=>{dragging=true;autoSpin=false;lastX=e.clientX;});
+  window.addEventListener('pointerup', ()=>{dragging=false;});
+  window.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    const dx=e.clientX-lastX; lastX=e.clientX;
+    pivot.rotation.y += dx*0.01; vel=dx*0.01;
+  });
+
+  function tick(){
+    if(autoSpin){ pivot.rotation.y += 0.006; }
+    else if(!dragging){ pivot.rotation.y += vel; vel*=0.96; if(Math.abs(vel)<0.0008){autoSpin=true;} }
+    pivot.position.y = Math.sin(Date.now()*0.0015)*0.12; // gentle bob
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', ()=>{ camera.aspect=size(); camera.updateProjectionMatrix(); });
+  size(); tick();
+})();
+</script>
+</body>
+</html>
